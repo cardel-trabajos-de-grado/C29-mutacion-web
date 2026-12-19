@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mutation Testing Online</title>
+<meta name="description" content="Practica la prueba de mutación en Python desde el navegador. Basado en el trabajo de grado de Jorge Steven Reyes Londoño, Universidad del Valle.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%231d3b38'/><path d='M4 4c0 5 8 3 8 8M12 4c0 5-8 3-8 8' stroke='%23f2b632' stroke-width='1.8' fill='none'/></svg>">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <div class="ancho">
+    <h1>Mutation Testing Online</h1>
+    <p class="bajada">Tus pruebas pasan. ¿Se darían cuenta si el programa cambiara? Aquí se hacen copias del programa con un error pequeño, los mutantes, y se corre cada una contra tus pruebas.</p>
+    <p class="credito">Trabajo de grado de <strong>Jorge Steven Reyes Londoño</strong>, Universidad del Valle, sede Tuluá, 2021. Dirigido por Carlos Andrés Delgado Saavedra.</p>
+  </div>
+</header>
+
+<main class="ancho">
+  <section aria-labelledby="t-reto">
+    <h2 id="t-reto">Elige un reto</h2>
+    <div id="retos" class="retos" role="group" aria-labelledby="t-reto"></div>
+    <p id="meta" class="meta" aria-live="polite"></p>
+  </section>
+
+  <section class="editores" aria-label="Código">
+    <div class="editor">
+      <div class="barra"><label for="fuente">Programa <span id="archivo"></span></label>
+        <label class="abrir">Abrir .py<input type="file" accept=".py" id="abrir-fuente"></label></div>
+      <div class="caja"><pre class="numeros" aria-hidden="true"></pre><textarea id="fuente" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div>
+    </div>
+    <div class="editor">
+      <div class="barra"><label for="pruebas">Pruebas con unittest</label>
+        <label class="abrir">Abrir .py<input type="file" accept=".py" id="abrir-pruebas"></label></div>
+      <div class="caja"><pre class="numeros" aria-hidden="true"></pre><textarea id="pruebas" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div>
+    </div>
+  </section>
+
+  <div class="acciones">
+    <button id="correr" class="principal" disabled>Cargando Python…</button>
+    <button id="detener" hidden>Detener</button>
+    <button id="restaurar">Volver al código inicial</button>
+    <label class="marca"><input type="checkbox" id="predecir"> Predecir antes de ver el resultado</label>
+  </div>
+  <p id="estado" role="status"></p>
+
+  <section id="resultados" hidden aria-labelledby="t-res">
+    <h2 id="t-res">Resultado</h2>
+    <div class="medidas">
+      <div class="medida"><p class="cifra" id="v-cob"></p><div class="riel"><i id="b-cob"></i></div><p><strong>Cobertura de líneas.</strong> <span id="d-cob"></span></p></div>
+      <div class="medida"><p class="cifra" id="v-pun"></p><div class="riel"><i id="b-pun"></i></div><p><strong>Puntaje de mutación.</strong> <span id="d-pun"></span></p></div>
+    </div>
+    <p id="lectura" class="lectura"></p>
+    <div class="filtros" id="filtros" role="group" aria-label="Filtrar mutantes"></div>
+    <ol id="lista" class="lista"></ol>
+    <button id="descargar">Descargar el reporte</button>
+  </section>
+
+  <section aria-labelledby="t-como">
+    <h2 id="t-como">Cómo se lee el resultado</h2>
+    <dl class="glosario">
+      <div><dt class="e-muerto">Detectado</dt><dd>Al menos una prueba falló con el mutante. Las pruebas notan ese error.</dd></div>
+      <div><dt class="e-vivo">Sobrevive</dt><dd>Todas las pruebas pasan con el programa cambiado. Falta un caso, o el mutante es equivalente.</dd></div>
+      <div><dt class="e-tiempo">Tiempo agotado</dt><dd>El cambio creó un ciclo que no termina. Cuenta como detectado.</dd></div>
+      <div><dt class="e-incompetente">Incompetente</dt><dd>El cambio produce un error de tipos y el programa no llega a funcionar. No cuenta en el puntaje.</dd></div>
+      <div><dt class="e-equivalente">Equivalente</dt><dd>El texto cambió y el comportamiento es el mismo con cualquier entrada. Ninguna prueba lo detecta. Lo decide una persona, y sale del puntaje.</dd></div>
+    </dl>
+    <p class="formula">Puntaje = detectados ÷ (detectados + sobrevivientes) × 100</p>
+  </section>
+
+  <section aria-labelledby="t-ops">
+    <h2 id="t-ops">Operadores de mutación</h2>
+    <p>Cada operador hace un tipo de cambio. Marca los que quieras usar en la siguiente corrida.</p>
+    <div class="acciones"><button data-ops="defecto">Los 20 normales</button><button data-ops="todos">Todos</button><button data-ops="ninguno">Ninguno</button></div>
+    <div id="operadores" class="operadores"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="ancho">
+    <p>El trabajo de 2021, <em>Análisis de pruebas de mutación para pruebas de software en aplicaciones Python</em>, construyó esta aplicación con Flask y MutPy en un servidor. Esta versión hace la mutación en el navegador: tu código no sale de este equipo. Los operadores se escribieron de nuevo con las siglas de MutPy, así que algunos mutantes pueden ser distintos.</p>
+    <p><a href="https://github.com/cardel-trabajos-de-grado/C29-Mutation-Testing-online">Código del trabajo original</a> · <a href="https://github.com/cardel-trabajos-de-grado/C29-mutacion-web">Código de esta página</a> · <a href="https://cardel.github.io/proyectos.html">Otros trabajos dirigidos</a></p>
+  </div>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
