@@ -66,6 +66,9 @@ class Operadores(unittest.TestCase):
         fuente = 'def f(año):\n    """Niñez."""\n    return "é" + año * 2\n'
         self.assertEqual(cambios(fuente, "CRP"), [["return 'mutante' + año * 2"], ["return '' + año * 2"], ['return "é" + año * 3']])
 
+    def test_linea_con_salto_de_pagina(self):
+        self.assertEqual([x.linea for x in m.generar("x = y\x0c\nz = a + b\n", ["AOR"])], [2])
+
     def test_precedencia(self):
         self.assertEqual(cambios("x = (a + b) * c\n", "AOR")[-1], ["x = (a - b) * c"])
 

@@ -2,13 +2,13 @@
 const fila = (nombre, hace, antes, despues, pista) => ({ nombre, hace, antes, despues, pista });
 
 export const OPERADORES = {
-  AOR: fila("Cambio de operador aritmético", "Pone otra operación: suma por resta, producto por división o potencia.", "a + b", "a - b", "Busca datos con los que las dos operaciones den distinto. Con 2 y 2, multiplicar y elevar dan 4."),
+  AOR: fila("Cambio de operador aritmético", "Pone otra operación: suma por resta, producto por división o potencia, residuo por producto. También cambia el signo de -x.", "a + b", "a - b", "Busca datos con los que las dos operaciones den distinto. Con 2 y 2, multiplicar y elevar dan 4."),
   AOD: fila("Borrado de signo", "Quita el signo de un número o una variable.", "-x", "x", "Prueba con un valor distinto de cero y revisa el signo del resultado."),
   ASR: fila("Cambio de asignación", "Cambia la operación de una asignación abreviada.", "total += x", "total -= x", "Comprueba el valor acumulado después de varias vueltas."),
   BCR: fila("Cambio entre break y continue", "Reemplaza break por continue, o al revés.", "break", "continue", "Usa una entrada que tenga más elementos después del punto donde el ciclo se detiene."),
   COD: fila("Borrado de negación", "Quita un not.", "if not activo:", "if activo:", "Falta una prueba para cada valor de esa condición."),
   COI: fila("Negación de condición", "Niega la condición de un if, un while o un in.", "if a == b:", "if not (a == b):", "Ninguna prueba nota qué rama se toma. Comprueba el resultado de las dos."),
-  CRP: fila("Cambio de constante", "Suma 1 a un número, o cambia un texto por otro o por uno vacío.", "return 100", "return 101", "Escribe una prueba que pase por esa línea y compare el valor exacto."),
+  CRP: fila("Cambio de constante", "Suma 1 a un número escrito en el código, sin mirar su signo, o cambia un texto por otro o por uno vacío.", "return 100", "return 101", "Escribe una prueba que pase por esa línea y compare el valor exacto."),
   DDL: fila("Borrado de decorador", "Quita el decorador de una función.", "@property", "", "Usa la función tal como la deja el decorador."),
   EHD: fila("Relanzar la excepción", "El except vuelve a lanzar el error en lugar de atenderlo.", "except E: return 0", "except E: raise", "Escribe una prueba que provoque el error y revise la respuesta."),
   EXS: fila("Silenciar la excepción", "El except no hace nada.", "except E: return 0", "except E: pass", "Provoca el error y comprueba lo que devuelve la función."),

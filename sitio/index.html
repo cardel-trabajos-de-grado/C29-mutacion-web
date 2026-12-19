@@ -63,7 +63,7 @@
       <div><dt class="e-muerto">Detectado</dt><dd>Al menos una prueba falló con el mutante. Las pruebas notan ese error.</dd></div>
       <div><dt class="e-vivo">Sobrevive</dt><dd>Todas las pruebas pasan con el programa cambiado. Falta un caso, o el mutante es equivalente.</dd></div>
       <div><dt class="e-tiempo">Tiempo agotado</dt><dd>El cambio creó un ciclo que no termina. Cuenta como detectado.</dd></div>
-      <div><dt class="e-incompetente">Incompetente</dt><dd>El cambio produce un error de tipos y el programa no llega a funcionar. No cuenta en el puntaje.</dd></div>
+      <div><dt class="e-incompetente">Incompetente</dt><dd>La primera prueba que falla se detiene por un error de tipos (TypeError). No cuenta en el puntaje.</dd></div>
       <div><dt class="e-equivalente">Equivalente</dt><dd>El texto cambió y el comportamiento es el mismo con cualquier entrada. Ninguna prueba lo detecta. Lo decide una persona, y sale del puntaje.</dd></div>
     </dl>
     <p class="formula">Puntaje = detectados ÷ (detectados + sobrevivientes) × 100</p>

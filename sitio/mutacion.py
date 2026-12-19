@@ -89,9 +89,9 @@ class Programa:
         return (self._datos[:desde] + texto.encode() + self._datos[hasta:]).decode()
 
     def borrar_decorador(self, decorador):
-        lineas = self.fuente.splitlines(keepends=True)
+        lineas = self._datos.splitlines(keepends=True)
         del lineas[decorador.lineno - 1:decorador.end_lineno]
-        return "".join(lineas)
+        return b"".join(lineas).decode()
 
     def heredados(self, clase):
         """Clases base de `clase` que están en el mismo archivo."""
@@ -351,8 +351,9 @@ def compila(fuente):
 
 
 def linea_cambiada(antes, despues):
-    pares = zip(antes.splitlines(), despues.splitlines())
-    return next((i for i, (a, b) in enumerate(pares, 1) if a != b), len(antes.splitlines()))
+    # En bytes, splitlines corta en los mismos saltos que el analizador de Python.
+    viejas, nuevas = antes.encode().splitlines(), despues.encode().splitlines()
+    return next((i for i, (a, b) in enumerate(zip(viejas, nuevas), 1) if a != b), len(viejas))
 
 
 # ----------------------------------------------------------------------- ejecución
